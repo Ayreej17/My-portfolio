@@ -29,21 +29,22 @@ body {
 /* ===== 3. LAYOUT (TWO-COLUMN) ===== */
 .layout {
     display: flex;
-    gap: 32px;
-    max-width: 1200px;
+    gap: 48px;              /* slightly wider breathing room between columns */
+    max-width: 1440px;      /* up from 1200px — or use 92% for almost full-bleed */
+    width: 100%;
     margin: 0 auto;
-    padding: 32px 24px;
+    padding: 40px 32px;
     box-sizing: border-box;
 }
 
 .sidebar {
-    flex: 0 0 380px;
+    flex: 0 0 440px;        /* up from 380px so the terminal feels bigger */
     position: sticky;
-    top: 32px;
+    top: 40px;
     align-self: flex-start;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
 }
 
 .sidebar h1 {
@@ -62,7 +63,7 @@ body {
     background: var(--bg-terminal);
     border: 2px solid var(--border);
     border-radius: 8px;
-    height: 250px;
+    height: 360px;
     width: 100%;
     box-sizing: border-box;
     cursor: text;
@@ -150,6 +151,46 @@ section h2 {
 section p {
     line-height: 1.6;
 }
+.about-section {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.about-section img {
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    max-width: 120px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.tech-stack h2 {
+    border: none;
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.categories {
+    display: flex;
+    flex-direction: row;
+    gap: 48px;         /* horizontal space between columns */
+    flex-wrap: wrap;   /* wraps cleanly on narrow mobile screens */
+}
+
+.category h3 {
+    font-size: 1rem;
+    margin: 0 0 8px 0;
+}
+
+.category ul {
+    margin: 0;
+    padding-left: 18px;
+    line-height: 1.6;
+}
 
 .highlight {
     border-left: 3px solid var(--accent);
@@ -158,12 +199,26 @@ section p {
 }
 
 /* ===== 7. PROJECT CARDS ===== */
+#projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 20px;
+}
+
+#projects h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+
 .project-card {
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 16px;
-    margin-bottom: 16px;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .project-card h3 {
@@ -175,7 +230,11 @@ section p {
     margin: 0 0 12px 0;
     color: var(--accent-muted);
 }
-
+.project-card .links {
+    margin-top: auto;
+    padding-top: 8px;
+    gap: 8px;
+}
 .project-card .links a {
     color: var(--accent);
     text-decoration: none;
@@ -183,6 +242,11 @@ section p {
     margin-top: 2px;
     padding: 0 8px;
     border-radius: 4px;
+}
+
+.project-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
 }
 
 .stack {
@@ -207,20 +271,24 @@ footer a:hover {
     color: var(--accent-input);
     text-decoration: underline;
 }
-
+.back-to-top {
+    display: none;
+}
 /* ===== 9. RESPONSIVE (MOBILE / TABLET) ===== */
 @media (max-width: 850px) {
     .layout {
         flex-direction: column;
         padding: 16px;
         gap: 24px;
+        width: 100%;
+        box-sizing: border-box;
     }
 
     .sidebar {
         position: static;
         flex: none;
         width: 100%;
-        min-height: 100vh;
+        min-height: 90vh;
     }
 
     #terminal {
@@ -229,4 +297,38 @@ footer a:hover {
         max-height: 45vh;
         font-size: 0.85rem;
     }
+
+    .about-section {
+            flex-direction: row;
+            align-items: flex-start;
+        }
+
+    .about-section img {
+        margin-top: 18px;
+        max-width: 95px;
+        height: auto;
+    }
+    .back-to-top {
+            display: block;
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            background: var(--bg-terminal);
+            color: var(--accent);
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            z-index: 100;
+        }
+    .back-to-top #terminal-nav-text {
+        display: none;
+        margin-right: 4px;
+    }
+    .back-to-top:hover #terminal-nav-text,
+    .back-to-top:focus #terminal-nav-text {
+        display: inline-block;
+    }
+
 }

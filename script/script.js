@@ -4,7 +4,15 @@ const input = document.getElementById('command-input');
 const year = document.getElementById("year");
 
 year.textContent = new Date().getFullYear();
-// Clicking anywhere inside #terminal puts your cursor in the input
+
+if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+}
+
+window.addEventListener('load', () => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+});
+
 terminal.addEventListener('click', () => {
     input.focus();
 });
@@ -75,6 +83,6 @@ input.addEventListener('keydown', (e) => {
   }
 
     // Keep scrolled to the bottom
-	input.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+	// input.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 	terminal.scrollTop = terminal.scrollHeight;
 });
