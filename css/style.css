@@ -276,6 +276,14 @@ footer a:hover {
 }
 /* ===== 9. RESPONSIVE (MOBILE / TABLET) ===== */
 @media (max-width: 850px) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    html, body {
+        overflow-x: hidden;
+    }
+
     .layout {
         flex-direction: column;
         padding: 16px;
@@ -288,47 +296,50 @@ footer a:hover {
         position: static;
         flex: none;
         width: 100%;
-        min-height: 90vh;
+        min-height: 90svh;
     }
 
     #terminal {
         height: auto;
         min-height: 200px;
-        max-height: 45vh;
+        max-height: 45svh;
         font-size: 0.85rem;
+        overscroll-behavior: contain;
     }
 
     .about-section {
-            flex-direction: row;
-            align-items: flex-start;
-        }
+        flex-direction: row;
+        align-items: flex-start;
+    }
 
     .about-section img {
         margin-top: 18px;
         max-width: 95px;
         height: auto;
     }
+
     .back-to-top {
-            display: block;
-            position: fixed;
-            bottom: 16px;
-            right: 16px;
-            background: var(--bg-terminal);
-            color: var(--accent);
-            border: 1px solid var(--border);
-            padding: 8px 14px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 0.85rem;
-            z-index: 100;
-        }
+        display: block;
+        position: fixed;
+        bottom: 16px;
+        right: 16px;
+        background: var(--bg-terminal);
+        color: var(--accent);
+        border: 1px solid var(--border);
+        padding: 8px 14px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 0.85rem;
+        z-index: 100;
+    }
+
     .back-to-top #terminal-nav-text {
         display: none;
         margin-right: 4px;
     }
+
     .back-to-top:hover #terminal-nav-text,
     .back-to-top:focus #terminal-nav-text {
         display: inline-block;
     }
-
 }
