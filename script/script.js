@@ -10,30 +10,31 @@ terminal.addEventListener('click', () => {
 });
 
 // Simple dictionary of commands
-const commands = {
-    help: 'Available commands: help, whoami, ls, clear',
-    whoami: 'Jhanns Bernard (Ayreej17) — CS student & aspiring developer.',
-    ls: 'about.html   projects/   contact.txt'
-};
-
 const directories = {
   projects: "#projects",
   about: "#about",
   contact: "#contact"
-}
+};
+
+const commands = {
+	help: `Available commands: help, whoami, ls, clear, cd <${Object.keys(directories).join('|')}>`,
+    whoami: 'Jhanns Bernard (Ayreej17) — CS student & aspiring developer.',
+    ls: 'about.html   projects/   contact.txt'
+};
+
 
 function printLine(text) {
   const p = document.createElement('p');
-  p.innerHTML = text;
+  p.textContent = text;
   output.appendChild(p);
   terminal.scrollTop = terminal.scrollHeight;
 }
 
 function changeDirectory(target) {
-  if (!target) {
-    printLine("cd <about|projects|home>");
-    return;
-  }
+	if (!target) {
+	  printLine("cd <about|projects|contact>");
+	  return;
+	}
 
   const page = directories[target];
   if (page) {
@@ -74,8 +75,6 @@ input.addEventListener('keydown', (e) => {
   }
 
     // Keep scrolled to the bottom
-  terminal.scrollTop = terminal.scrollHeight;
-
-
-
+	input.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+	terminal.scrollTop = terminal.scrollHeight;
 });

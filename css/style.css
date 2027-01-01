@@ -65,9 +65,12 @@ body {
     height: 250px;
     width: 100%;
     box-sizing: border-box;
-    overflow-y: auto;
     cursor: text;
     font-size: 0.95rem;
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
 }
 
 #terminal p {
